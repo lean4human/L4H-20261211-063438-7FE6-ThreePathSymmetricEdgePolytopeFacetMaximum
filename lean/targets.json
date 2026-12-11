@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-063438-7FE6-ThreePathSymmetricEdgePolytopeFacetMaximum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 10$ and all positive integers $x_1,x_2,x_3$ with $x_1+x_2+x_3=n+1$, prove that\n$$N\\bigl(\\operatorname{CB}(x_1,x_2,x_3)\\bigr)\n\\le\n\\begin{cases}\nN\\bigl(\\operatorname{CB}(k-1,k-1,2)\\bigr) & n=2k-1,\\quad k\\equiv 0\\pmod{2},\\\\\nN\\bigl(\\operatorname{CB}(k,k-2,2)\\bigr) & n=2k-1,\\quad k\\equiv 1\\pmod{2},\\\\\nN\\bigl(\\operatorname{CB}(k,k,1)\\bigr) & n=2k,\\quad k\\equiv 0\\pmod{2},\\\\\nN\\bigl(\\operatorname{CB}(k+1,k-1,1)\\bigr) & n=2k,\\quad k\\equiv 1\\pmod{2}.\n\\end{cases}$$\nThe indicated triple in each case attains the maximum.",
+          "title": "Maximum facet count for symmetric edge polytopes of three-path graphs",
+          "value": "Determines the largest number of facets of a symmetric edge polytope in the three-path family at each fixed total path length in the stated range."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 10$，以及所有满足 $x_1+x_2+x_3=n+1$ 的正整数 $x_1,x_2,x_3$，证明\n$$N\\bigl(\\operatorname{CB}(x_1,x_2,x_3)\\bigr)\n\\le\n\\begin{cases}\nN\\bigl(\\operatorname{CB}(k-1,k-1,2)\\bigr) & n=2k-1,\\quad k\\equiv 0\\pmod{2},\\\\\nN\\bigl(\\operatorname{CB}(k,k-2,2)\\bigr) & n=2k-1,\\quad k\\equiv 1\\pmod{2},\\\\\nN\\bigl(\\operatorname{CB}(k,k,1)\\bigr) & n=2k,\\quad k\\equiv 0\\pmod{2},\\\\\nN\\bigl(\\operatorname{CB}(k+1,k-1,1)\\bigr) & n=2k,\\quad k\\equiv 1\\pmod{2}.\n\\end{cases}$$\n各情形右侧所列的三元组取得最大值。",
+          "title": "三路径图的对称边多胞体的最大棱面数",
+          "value": "确定给定范围内每种路径总长度所对应的三路径图族的对称边多胞体最大棱面数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Benjamin Braun",
+          "Kaitlin Bruegge"
+        ],
+        "locator": "Section Five, page twenty, Conjecture Five dot Three.",
+        "path": "README.md",
+        "prior_credit": "Benjamin Braun and Kaitlin Bruegge posed the conjecture and derived the facet-count formulas in Proposition Four dot Four and Corollary Four dot Seven.",
+        "revision": "2864b063f441813d305abccd1c5eaa58f767ff52",
+        "sha256": "eaacdd220af49fd694d6f94df15381efe2f24d017cf2c5d1e8db75bb212746ed"
+      },
+      "state": "preparing",
+      "target_digest": "8a670866e318577f894bfa5aed2a5ab6a8acd3ff8e67e470b7cf311ff6dcc467"
+    }
+  }
 }
