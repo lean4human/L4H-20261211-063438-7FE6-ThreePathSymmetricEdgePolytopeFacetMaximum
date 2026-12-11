@@ -24,6 +24,30 @@
           "value": "确定给定范围内每种路径总长度所对应的三路径图族的对称边多胞体最大棱面数。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower endpoint is ten. The parity branches return positive lengths with the correct sum. Corollary Four dot Seven covers one and two unit paths. A shortened unit path yields zero, so the remaining central binomial product counts the contracted wedge of even cycles.",
+        "correspondence": {
+          "conclusion": "For each value of n the corresponding prescribed graph has at least as many facets as any eligible triple. Its own triple satisfies the domain, thereby attaining the maximum.",
+          "correspondence": "The common parity branch uses the shortest length and the common displacement binomial sum. In mixed parity the two zero-edge families are counted by multiplying choices and applying that sum after shortening. The minimum zero case reproduces the product for wedges of even cycles. The final conditional selects the exact four source candidates.",
+          "definitions": "Definitions Two dot One and Four dot Two define the symmetric edge polytope and the common-endpoint paths. Proposition Four dot Four, Proposition Four dot Six and Corollary Four dot Seven give exact facet counts. The functions in the target express these counts, including the zero-length contraction limit.",
+          "hypotheses": "The source requires positive integer lengths and their indicated total. The Lean natural number variables are guarded by one as a lower bound. The parameter n is guarded by ten. The graph count is symmetric under permutations and covers every parity class.",
+          "reviewer": "site-review-jYhqOklU-zsdDCe8cuaN1gC4WUv2uQDSxGLSgHXHiAo",
+          "scope": "The target is the independent original conjecture on page twenty. The common-parity conjecture on page nineteen has a distinct fixed solution. The bounds by M in the surrounding discussion have a different right-hand side. The source credits Braun and Bruegge for the conjecture and its counting formulas.",
+          "source_statement": "Section Five, page twenty, Conjecture Five dot Three explicitly prescribes four maximizing graphs for every integer n at least ten with total path length n plus one. The subsequent computation paragraph confirms the unrestricted triple comparison."
+        },
+        "dependencies": "The fixed target imports Mathlib and defines all arithmetic counts locally through natural number choices, remainders, sums and minimum. Exactness relative to graph facets is justified by the cited proved identities including the even-cycle and wedge formulas. Server elaboration and admission remain pending.",
+        "domains": "Natural numbers with the explicit positive lower bounds are equivalent to the integer domain of the paper. The minimum-based symmetric count avoids an unnecessary sorting hypothesis.",
+        "evidence": {
+          "audit_sha256": "a96eadef909fe5067137707ae1074eecd47a2a84f560c0c576b9b5cbbb642f59",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0a0e48fe40f0130866d86a2d9ef587dcd83fdd681e09999809ac96f2616fb4c8"
+        },
+        "nonvacuity": "Every n at least ten has exactly one parity branch, and its designated triple has positive coordinates summing to n plus one. The four successive values ten, eleven, twelve and thirteen already instantiate all branches.",
+        "preparer": "site-publication-2864b063f441813d305abccd1c5eaa58f767ff52",
+        "reviewer": "site-review-jYhqOklU-zsdDCe8cuaN1gC4WUv2uQDSxGLSgHXHiAo",
+        "source_sha256": "eaacdd220af49fd694d6f94df15381efe2f24d017cf2c5d1e8db75bb212746ed",
+        "target_digest": "8a670866e318577f894bfa5aed2a5ab6a8acd3ff8e67e470b7cf311ff6dcc467"
+      },
       "source": {
         "authors": [
           "Benjamin Braun",
@@ -35,7 +59,7 @@
         "revision": "2864b063f441813d305abccd1c5eaa58f767ff52",
         "sha256": "eaacdd220af49fd694d6f94df15381efe2f24d017cf2c5d1e8db75bb212746ed"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8a670866e318577f894bfa5aed2a5ab6a8acd3ff8e67e470b7cf311ff6dcc467"
     }
   }

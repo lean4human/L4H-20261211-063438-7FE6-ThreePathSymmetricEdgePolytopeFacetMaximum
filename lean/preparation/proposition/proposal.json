@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 10$ and all positive integers $x_1,x_2,x_3$ with $x_1+x_2+x_3=n+1$, prove that",
+      "id": "domain",
+      "lean_fragment": "∀ n a b c : ℕ,\n    10 ≤ n → 1 ≤ a → 1 ≤ b → 1 ≤ c → a + b + c = n + 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph $\\operatorname{CB}(x_1,x_2,x_3)$ is obtained by joining two common endpoints by three internally disjoint paths with the indicated numbers of edges.",
+      "id": "graph-and-facet-definition",
+      "lean_fragment": "let facetCount := fun (a b c : ℕ) =>\n    if a % 2 = b % 2 ∧ b % 2 = c % 2 then\n      commonParityCount a b c\n    else\n      countWithZeroEdges 0 a b c + countWithZeroEdges 1 a b c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $N(G)$ for the number of facets of $P_G$ in its affine hull.",
+      "id": "same-parity-count",
+      "lean_fragment": "let commonParityCount := fun (a b c : ℕ) =>\n    let shortest := min a (min b c)\n    Finset.sum (Finset.range (shortest + 1)) (fun j =>\n      Nat.choose a ((a - shortest) / 2 + j) *\n        Nat.choose b ((b - shortest) / 2 + j) *\n        Nat.choose c ((c - shortest) / 2 + j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $N(G)$ for the number of facets of $P_G$ in its affine hull.",
+      "id": "mixed-parity-count",
+      "lean_fragment": "let shortenedLength := fun (parity length : ℕ) =>\n    if length % 2 = parity then length - 1 else length\n  let zeroEdgeChoices := fun (parity length : ℕ) =>\n    if length % 2 = parity then length else 1\n  let countWithZeroEdges := fun (parity a b c : ℕ) =>\n    zeroEdgeChoices parity a * zeroEdgeChoices parity b * zeroEdgeChoices parity c *\n      commonParityCount (shortenedLength parity a) (shortenedLength parity b)\n        (shortenedLength parity c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two paths of length one give the same endpoint edge in the symmetric edge polytope.",
+      "id": "unit-path-cases",
+      "lean_fragment": "if length % 2 = parity then length - 1 else length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "N\\bigl(\\operatorname{CB}(k-1,k-1,2)\\bigr) & n=2k-1,\\quad k\\equiv 0\\pmod{2},\\\\",
+      "id": "odd-n-even-k",
+      "lean_fragment": "if n % 2 = 1 then\n          if k % 2 = 0 then\n            facetCount (k - 1) (k - 1) 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "N\\bigl(\\operatorname{CB}(k,k-2,2)\\bigr) & n=2k-1,\\quad k\\equiv 1\\pmod{2},\\\\",
+      "id": "odd-n-odd-k",
+      "lean_fragment": "else\n            facetCount k (k - 2) 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "N\\bigl(\\operatorname{CB}(k,k,1)\\bigr) & n=2k,\\quad k\\equiv 0\\pmod{2},\\\\",
+      "id": "even-n-even-k",
+      "lean_fragment": "else\n          if k % 2 = 0 then\n            facetCount k k 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "N\\bigl(\\operatorname{CB}(k+1,k-1,1)\\bigr) & n=2k,\\quad k\\equiv 1\\pmod{2}.",
+      "id": "even-n-odd-k",
+      "lean_fragment": "else\n            facetCount (k + 1) (k - 1) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The indicated triple in each case attains the maximum.",
+      "id": "attainment",
+      "lean_fragment": "let k := (n + 1) / 2\n      facetCount a b c ≤",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2864b063f441813d305abccd1c5eaa58f767ff52",
+  "reading": {
+    "en": {
+      "contribution": "The proposition specifies a maximizing triple of lengths for each of the four parity cases. The formal statement computes facet counts using the exact binomial identities from the paper, including the contractions of paths of length one, and compares all positive triples with the prescribed candidate.",
+      "credit": "Benjamin Braun and Kaitlin Bruegge posed this conjecture in Section Five of the fourth arXiv version of their paper in July 2023. They established the facet-count identities in Section Four and reported finite computational evidence for the conjecture.",
+      "motivation": "The paper studies how the structure of a sparse connected graph controls the number of facets of its symmetric edge polytope. Finding the maximizing three-path graph at fixed total path length is a step toward a broader conjecture on graphs with few edges.",
+      "statement": "For every integer $n\\ge 10$ and all positive integers $x_1,x_2,x_3$ with $x_1+x_2+x_3=n+1$, prove that\n$$N\\bigl(\\operatorname{CB}(x_1,x_2,x_3)\\bigr)\n\\le\n\\begin{cases}\nN\\bigl(\\operatorname{CB}(k-1,k-1,2)\\bigr) & n=2k-1,\\quad k\\equiv 0\\pmod{2},\\\\\nN\\bigl(\\operatorname{CB}(k,k-2,2)\\bigr) & n=2k-1,\\quad k\\equiv 1\\pmod{2},\\\\\nN\\bigl(\\operatorname{CB}(k,k,1)\\bigr) & n=2k,\\quad k\\equiv 0\\pmod{2},\\\\\nN\\bigl(\\operatorname{CB}(k+1,k-1,1)\\bigr) & n=2k,\\quad k\\equiv 1\\pmod{2}.\n\\end{cases}$$\nThe indicated triple in each case attains the maximum.",
+      "title": "Maximum facet count for symmetric edge polytopes of three-path graphs"
+    },
+    "zh": {
+      "contribution": "本命题按总路径长度所确定的四种奇偶情形指定取得最大棱面数的路径长度三元组。形式化陈述借助原论文的精确二项式计数恒等式，纳入单位路径的收缩情形，比较所有满足总长度及正性条件的三元组。",
+      "credit": "Benjamin Braun 与 Kaitlin Bruegge 在二〇二三年七月的第四版 arXiv 论文第五节提出该猜想，在第四节证明了棱面计数恒等式，并报告了支持猜想的有限范围计算证据。",
+      "motivation": "论文研究稀疏连通图的结构如何影响对称边多胞体的棱面数。在固定路径总长度时确定棱面数最大的三路径图，有助于研究更广泛的少边图棱面数极值猜想。",
+      "statement": "对每个整数 $n\\ge 10$，以及所有满足 $x_1+x_2+x_3=n+1$ 的正整数 $x_1,x_2,x_3$，证明\n$$N\\bigl(\\operatorname{CB}(x_1,x_2,x_3)\\bigr)\n\\le\n\\begin{cases}\nN\\bigl(\\operatorname{CB}(k-1,k-1,2)\\bigr) & n=2k-1,\\quad k\\equiv 0\\pmod{2},\\\\\nN\\bigl(\\operatorname{CB}(k,k-2,2)\\bigr) & n=2k-1,\\quad k\\equiv 1\\pmod{2},\\\\\nN\\bigl(\\operatorname{CB}(k,k,1)\\bigr) & n=2k,\\quad k\\equiv 0\\pmod{2},\\\\\nN\\bigl(\\operatorname{CB}(k+1,k-1,1)\\bigr) & n=2k,\\quad k\\equiv 1\\pmod{2}.\n\\end{cases}$$\n各情形右侧所列的三元组取得最大值。",
+      "title": "三路径图的对称边多胞体的最大棱面数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-063438-7FE6-ThreePathSymmetricEdgePolytopeFacetMaximum",
+  "review_scope": {
+    "boundary_cases": "The lower endpoint is ten. The parity branches return positive lengths with the correct sum. Corollary Four dot Seven covers one and two unit paths. A shortened unit path yields zero, so the remaining central binomial product counts the contracted wedge of even cycles.",
+    "correspondence": {
+      "conclusion": "For each value of n the corresponding prescribed graph has at least as many facets as any eligible triple. Its own triple satisfies the domain, thereby attaining the maximum.",
+      "correspondence": "The common parity branch uses the shortest length and the common displacement binomial sum. In mixed parity the two zero-edge families are counted by multiplying choices and applying that sum after shortening. The minimum zero case reproduces the product for wedges of even cycles. The final conditional selects the exact four source candidates.",
+      "definitions": "Definitions Two dot One and Four dot Two define the symmetric edge polytope and the common-endpoint paths. Proposition Four dot Four, Proposition Four dot Six and Corollary Four dot Seven give exact facet counts. The functions in the target express these counts, including the zero-length contraction limit.",
+      "hypotheses": "The source requires positive integer lengths and their indicated total. The Lean natural number variables are guarded by one as a lower bound. The parameter n is guarded by ten. The graph count is symmetric under permutations and covers every parity class.",
+      "reviewer": "site-review-jYhqOklU-zsdDCe8cuaN1gC4WUv2uQDSxGLSgHXHiAo",
+      "scope": "The target is the independent original conjecture on page twenty. The common-parity conjecture on page nineteen has a distinct fixed solution. The bounds by M in the surrounding discussion have a different right-hand side. The source credits Braun and Bruegge for the conjecture and its counting formulas.",
+      "source_statement": "Section Five, page twenty, Conjecture Five dot Three explicitly prescribes four maximizing graphs for every integer n at least ten with total path length n plus one. The subsequent computation paragraph confirms the unrestricted triple comparison."
+    },
+    "dependencies": "The fixed target imports Mathlib and defines all arithmetic counts locally through natural number choices, remainders, sums and minimum. Exactness relative to graph facets is justified by the cited proved identities including the even-cycle and wedge formulas. Server elaboration and admission remain pending.",
+    "domains": "Natural numbers with the explicit positive lower bounds are equivalent to the integer domain of the paper. The minimum-based symmetric count avoids an unnecessary sorting hypothesis.",
+    "nonvacuity": "Every n at least ten has exactly one parity branch, and its designated triple has positive coordinates summing to n plus one. The four successive values ten, eleven, twelve and thirteen already instantiate all branches.",
+    "preparer": "site-publication-2864b063f441813d305abccd1c5eaa58f767ff52",
+    "reviewer": "site-review-jYhqOklU-zsdDCe8cuaN1gC4WUv2uQDSxGLSgHXHiAo",
+    "source_sha256": "eaacdd220af49fd694d6f94df15381efe2f24d017cf2c5d1e8db75bb212746ed",
+    "target_digest": "8a670866e318577f894bfa5aed2a5ab6a8acd3ff8e67e470b7cf311ff6dcc467"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benjamin Braun",
+      "Kaitlin Bruegge"
+    ],
+    "locator": "Section Five, page twenty, Conjecture Five dot Three.",
+    "path": "README.md",
+    "prior_credit": "Benjamin Braun and Kaitlin Bruegge posed the conjecture and derived the facet-count formulas in Proposition Four dot Four and Corollary Four dot Seven.",
+    "revision": "2864b063f441813d305abccd1c5eaa58f767ff52",
+    "sha256": "eaacdd220af49fd694d6f94df15381efe2f24d017cf2c5d1e8db75bb212746ed"
+  },
+  "source_digest": "eaacdd220af49fd694d6f94df15381efe2f24d017cf2c5d1e8db75bb212746ed",
+  "sources": {
+    "README.md": {
+      "sha256": "eaacdd220af49fd694d6f94df15381efe2f24d017cf2c5d1e8db75bb212746ed"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let commonParityCount := fun (a b c : ℕ) =>\n    let shortest := min a (min b c)\n    Finset.sum (Finset.range (shortest + 1)) (fun j =>\n      Nat.choose a ((a - shortest) / 2 + j) *\n        Nat.choose b ((b - shortest) / 2 + j) *\n        Nat.choose c ((c - shortest) / 2 + j))\n  let shortenedLength := fun (parity length : ℕ) =>\n    if length % 2 = parity then length - 1 else length\n  let zeroEdgeChoices := fun (parity length : ℕ) =>\n    if length % 2 = parity then length else 1\n  let countWithZeroEdges := fun (parity a b c : ℕ) =>\n    zeroEdgeChoices parity a * zeroEdgeChoices parity b * zeroEdgeChoices parity c *\n      commonParityCount (shortenedLength parity a) (shortenedLength parity b)\n        (shortenedLength parity c)\n  let facetCount := fun (a b c : ℕ) =>\n    if a % 2 = b % 2 ∧ b % 2 = c % 2 then\n      commonParityCount a b c\n    else\n      countWithZeroEdges 0 a b c + countWithZeroEdges 1 a b c\n  ∀ n a b c : ℕ,\n    10 ≤ n → 1 ≤ a → 1 ≤ b → 1 ≤ c → a + b + c = n + 1 →\n      let k := (n + 1) / 2\n      facetCount a b c ≤\n        (if n % 2 = 1 then\n          if k % 2 = 0 then\n            facetCount (k - 1) (k - 1) 2\n          else\n            facetCount k (k - 2) 2\n        else\n          if k % 2 = 0 then\n            facetCount k k 1\n          else\n            facetCount (k + 1) (k - 1) 1)\n",
+    "state": "preparing",
+    "target_digest": "8a670866e318577f894bfa5aed2a5ab6a8acd3ff8e67e470b7cf311ff6dcc467"
+  },
+  "target_id": "proposition"
+}
