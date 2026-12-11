@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The cases with a length of one remain within the quantification. No ordering of the input coordinates or parity restriction is imposed.",
+      "clause": "domain",
+      "conclusion": "Every eligible triple is compared against the candidate prescribed by the parity of n and its corresponding half parameter.",
+      "definitions": "The three coordinates are the numbers of edges of the paths in Definition 4.2 on page nine.",
+      "dependencies": "Natural number addition and inequalities express the full integer domain after the positive lower bounds. No external theorem is assumed as a hypothesis.",
+      "hypotheses": "The exact lower bound is ten and the sum of the three positive lengths must be n plus one, as in Conjecture 5.3 on page twenty.",
+      "nonvacuity": "At n equal to ten, lengths six, four and one sum to eleven and satisfy all hypotheses. Thus the domain is populated at its lower endpoint.",
+      "quantifiers": "All four natural variables are universally quantified. The positivity guards make the natural number domain equivalent to the positive integer quantification of the manuscript.",
+      "scope_and_credit": "The original statement and the computation paragraph on page twenty quantify all triples of the stated total length. The authors are Benjamin Braun and Kaitlin Bruegge.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated unit paths yield identical edge vectors. Corollary 4.7 explicitly includes the case with one even length and two unit lengths.",
+      "clause": "graph-and-facet-definition",
+      "conclusion": "Counting facets in the affine hull gives the integer valued function implemented by the common parity branch or the sum of the two mixed parity branches.",
+      "definitions": "Definition 4.2 on page nine defines the common-endpoint path graph. Definition 2.1 on page three defines its symmetric edge polytope by the convex hull of signed coordinate differences.",
+      "dependencies": "Proposition 4.4 and Proposition 4.6 with Corollary 4.7 give exact counting identities. These permit an arithmetic representation without any extra graph-theoretic hypothesis.",
+      "hypotheses": "The source uses internally disjoint paths with positive integer lengths. The edge difference set contains each undirected edge with both orientations.",
+      "nonvacuity": "The graph is connected because every path joins the same two endpoints. Its facet count is defined even if two unit paths designate the same edge.",
+      "quantifiers": "The graph is determined, up to relabeling and permutation of paths, by each triple of positive lengths.",
+      "scope_and_credit": "The formulas were derived in the original paper by Braun and Bruegge. They establish the meaning of the count, while the extremal assertion remains Conjecture 5.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When shortest lengths tie, the same product is produced by choosing any shortest path. Taking the minimum allows every permutation. A unit shortest length simply creates the two summands.",
+      "clause": "same-parity-count",
+      "conclusion": "For a path of length ell and common displacement given by the shortest length minus twice the index, the lower binomial index is half the difference of ell and the shortest length plus the index. Multiplying three choices and summing is precisely the source formula.",
+      "definitions": "Proposition 4.4 on page ten writes the count as a product of binomial coefficients summed over the number of descending edges of a shortest path.",
+      "dependencies": "The exact specialization to three paths follows from Proposition 4.4 and Corollary 4.7 part one. Finset.range includes the endpoint by using shortest plus one.",
+      "hypotheses": "The shortest value is no larger than any coordinate. Equal parities make each difference from the shortest even, so dividing by two in natural numbers is exact.",
+      "nonvacuity": "Every same-parity triple admits a common displacement such as the shortest length itself, and the corresponding lower binomial indices are valid.",
+      "quantifiers": "For each same-parity triple, the summation index ranges over all integers from zero through the shortest path length, inclusive.",
+      "scope_and_credit": "The authors proved this count in Section Four. The fixed TrureTuring settlement of the same-parity extremal conjecture concerns Conjecture 5.1, a distinct statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If any selected path has unit length, it shortens to zero and identifies the two endpoints. The zero minimum then implements the wedge formula audited separately.",
+      "clause": "mixed-parity-count",
+      "conclusion": "The two terms multiply the zero edge choices by the binomial sum after shortening, exactly matching Proposition 4.6 part one and Corollary 4.7 part two when all lengths are at least two.",
+      "definitions": "Proposition 4.6 on pages eleven and twelve counts one zero-labeled edge on every even path or one zero-labeled edge on every odd path. Each selected path contributes its length as the number of choices.",
+      "dependencies": "The facet-subgraph characterization in Theorem 2.3 and Lemma 2.4 is used by Proposition 4.6 to enumerate two disjoint families. The frozen branch adds their counts once each.",
+      "hypotheses": "All original path lengths are positive. When a chosen class is shortened, all resulting lengths have the other parity, allowing the common parity formula.",
+      "nonvacuity": "Each mixed parity triple has both a positive even and a positive odd length, so both choice products count genuine possibilities and neither is introduced by an empty class.",
+      "quantifiers": "Both parity classes are represented in a mixed triple. The count is the sum over the choices of the parity class whose edges are contracted.",
+      "scope_and_credit": "This is a proved counting identity of Braun and Bruegge. The four extremal comparisons in Conjecture 5.3 are independent of that identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One unit path with two even lengths gives the product of their cycle counts. One with an even and an odd length gives the even cycle count times the shortened odd cycle count and the odd path length. Two units with an even length give just its even cycle count in that branch. For all odd lengths the usual common parity formula applies, with forced equal labels on repeated unit edges.",
+      "clause": "unit-path-cases",
+      "conclusion": "Corollary 4.7 parts three through five are reproduced by this zero-minimum interpretation. Lemma 2.5 gives the central binomial coefficient for every even cycle and Proposition 2.7 makes wedge counts multiplicative.",
+      "definitions": "A selected unit path contracts to length zero. The minimum in the binomial sum is then zero and the only term is the product of central binomial coefficients of the even remaining lengths.",
+      "dependencies": "The binomial coefficient of zero choose zero is one. Lemma 2.5 expressly explains the two-cycle convention, and Corollary 4.7 part five expressly handles both unit paths.",
+      "hypotheses": "When the odd class contains a unit length, the contracted paths have even length and the endpoints coincide. The even class contraction instead leaves positive odd lengths.",
+      "nonvacuity": "For example, the allowed triple ten, one and one at n equal to eleven has the original even cycle term alongside the even-class zero-edge term. The unit edges contribute a choice factor of one.",
+      "quantifiers": "All positive triples remain in the domain, including any position occupied by one or two unit lengths. Three unit lengths cannot satisfy the total length bound.",
+      "scope_and_credit": "The original paper includes these boundary cases in the calculation of the facet number. The frozen manuscript preserves their geometric meaning and the conjecture includes all positive triples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both long candidate lengths are positive and their sum with two is twice k, equal to n plus one. The comparison allows equality and permutations.",
+      "clause": "odd-n-even-k",
+      "conclusion": "The left facet count is less than or equal to the count for lengths k minus one, k minus one and two. The specified candidate is the first row of the original conjecture.",
+      "definitions": "The local natural number k is the integer quotient of n plus one by two, exactly the integer parameter in the odd case.",
+      "dependencies": "This branch uses the exact arithmetic facet count from Corollary 4.7. No statement bounding the count by the separate function M is assumed.",
+      "hypotheses": "An odd n at least ten is at least eleven, so k is at least six. In this case k is even and k minus one is positive and odd.",
+      "nonvacuity": "The first instance is n equal to eleven and k equal to six, with candidate lengths five, five and two in the admissible domain.",
+      "quantifiers": "The first case applies to every odd n in the domain whose unique integer half of n plus one is even, and all eligible input triples.",
+      "scope_and_credit": "The first row of Conjecture 5.3 on page twenty is exactly this case. It remains a conjecture in the cited source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum of the three candidate lengths is twice k and the two odd lengths are both positive. Saturating subtraction cannot affect the candidate.",
+      "clause": "odd-n-odd-k",
+      "conclusion": "The second candidate has lengths k, k minus two and two. The left facet count must be at most its facet count, as in the second row of the source.",
+      "definitions": "Here k is half of n plus one and the branch is reached when n has remainder one and k does not have remainder zero modulo two.",
+      "dependencies": "The same mixed parity counting identity applies to this candidate and to all input triples via the appropriate parity branch.",
+      "hypotheses": "Since n is at least ten and odd, k is at least six. Odd k is consequently at least seven, so k minus two is positive.",
+      "nonvacuity": "The first instance is n equal to thirteen and k equal to seven, with candidate lengths seven, five and two.",
+      "quantifiers": "For each odd n with odd half parameter k, the inequality covers every positive triple with total length n plus one.",
+      "scope_and_credit": "This is the second row of the independent Conjecture 5.3. The following paragraph about an odd-n bound by M is a different mathematical assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unit path is allowed explicitly. The candidate total is twice k plus one and the two other lengths are positive.",
+      "clause": "even-n-even-k",
+      "conclusion": "The source requires the facet count of each triple to be at most the facet count of the graph with lengths k, k and one.",
+      "definitions": "When n is even, integer division of n plus one by two gives exactly half of n. The candidate consists of two equal even lengths and one unit path.",
+      "dependencies": "Corollary 4.7 part three provides the count including a unit path. Proposition 4.12 part one bounds this candidate by M, which does not establish the comparison to every triple.",
+      "hypotheses": "The lower bound on n gives k at least five. In this branch k is even, hence at least six.",
+      "nonvacuity": "The first admissible case has n equal to twelve and k equal to six. Its lengths six, six and one satisfy the required total.",
+      "quantifiers": "For every even n with even k, all positive triples of total length n plus one are included in the comparison.",
+      "scope_and_credit": "This matches the third displayed row of Conjecture 5.3. The authors proved the distinct M bound in Proposition 4.12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first candidate at n equal to ten uses lengths six, four and one. All comparisons include that lower endpoint and any tie.",
+      "clause": "even-n-odd-k",
+      "conclusion": "The fourth row of the printed conjecture is the weak inequality between the left count and the count of lengths k plus one, k minus one and one.",
+      "definitions": "The Lean half parameter is half of even n. The candidate lengths are the adjacent even numbers k plus one and k minus one, with a unit third path.",
+      "dependencies": "Corollary 4.7 part three gives the mixed parity count for two even paths and a unit path. Proposition 4.12 part two provides a separate M bound only.",
+      "hypotheses": "The lower bound on n implies k is at least five. Both of the long candidate paths are positive and even.",
+      "nonvacuity": "For all odd k at least five, the candidate total is twice k plus one and the candidate belongs to the quantified set.",
+      "quantifiers": "For each even n whose integer half k is odd, all positive triples of the specified sum must satisfy the final branch.",
+      "scope_and_credit": "Braun and Bruegge state this as the fourth row of Conjecture 5.3. The exact extremal property is the obligation of the frozen proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to ten the last branch applies. At eleven the first applies. At twelve the third applies. At thirteen the second applies. Each candidate is positive and has the correct sum.",
+      "clause": "attainment",
+      "conclusion": "The universally quantified weak inequality supplies the upper bound. Substitution of the eligible candidate produces equality, so this also establishes attainment of the claimed maximum.",
+      "definitions": "A maximizer means a member of the set whose count is an upper bound for the counts of all members. No uniqueness condition is included in the source.",
+      "dependencies": "The exact count function and elementary parity and sum identities suffice to express attainment. No additional existential assertion or graph uniqueness assumption is required.",
+      "hypotheses": "For odd n the sum of either candidate is twice k. For even n the sum is twice k plus one. The lower bound on n makes all candidate lengths positive.",
+      "nonvacuity": "The four candidates themselves supply witnesses for every parameter, and the weak inequality permits other triples to attain the same value.",
+      "quantifiers": "For every n at least ten, exactly one of the four parity cases applies and the prescribed triple is an eligible value of the universally quantified coordinates.",
+      "scope_and_credit": "The phrase maximized by in Conjecture 5.3 and the following computational paragraph ask for a maximizer among all triples. They permit ties and do not assert uniqueness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0a0e48fe40f0130866d86a2d9ef587dcd83fdd681e09999809ac96f2616fb4c8",
+  "repository": "lean4human/L4H-20261211-063438-7FE6-ThreePathSymmetricEdgePolytopeFacetMaximum",
+  "reviewer_operation": "site-review-jYhqOklU-zsdDCe8cuaN1gC4WUv2uQDSxGLSgHXHiAo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact original statement of Conjecture 5.3 on page twenty of arXiv version four specifies all triples of positive path lengths at each n at least ten, and four candidate maximizers, one for each parity case. The manuscript expresses the four weak inequalities and attainment faithfully. The Lean positive natural domain, symmetric common-parity facet count, two mixed-parity zero-edge families, unit-path contraction cases, and four candidate branches give the complete mathematical content. All candidate triples themselves belong to the domain, so the weak inequalities establish attainment. Proposition 4.4, Proposition 4.6 and Corollary 4.7, supported by Lemma 2.5 and Proposition 2.7, provide the exact count used in the target. The conjecture is explicitly posed by Braun and Bruegge, and the source supplies computational evidence through total length 535. The distinct fixed proof of Conjecture 5.1 settles only the same-parity binomial-sum statement. The current task has no registered full solution to Conjecture 5.3.",
+  "source_digest": "eaacdd220af49fd694d6f94df15381efe2f24d017cf2c5d1e8db75bb212746ed",
+  "target_id": "proposition"
+}
